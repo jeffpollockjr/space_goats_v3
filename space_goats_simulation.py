@@ -55,6 +55,11 @@ class Game:
         self.game_winner = None
         self.tie_breaker_triggered = False
         self.stolen_cards = []  # Track stolen card types
+        
+        # Deal 3 starting cards to each player
+        for player in self.players:
+            for _ in range(3):
+                self.draw_card(player)
 
     def create_deck(self):
         deck = []
@@ -675,4 +680,4 @@ def run_simulations(num_games, num_players):
     print_statistics(results)
 
 if __name__ == "__main__":
-    run_simulations(1000, 5)
+    run_simulations(1000, 2)
